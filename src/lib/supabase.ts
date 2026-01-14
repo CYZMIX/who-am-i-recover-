@@ -1,7 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = 'https://sgvkmwnesmllzgmdpddw.supabase.co';
-const supabase = createClient(supabaseUrl, import.meta.env.VITE_SUPABASE_KEY);
+const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_KEY);
 
 interface Credentials {
     username?: string,
