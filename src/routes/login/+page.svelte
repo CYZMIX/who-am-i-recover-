@@ -27,7 +27,15 @@
 			if (isRegistering) {
 				let res = await supabase.auth.signUp({
 					email,
-					password
+					password,
+					options: {
+						data: {
+							username,
+							solved: [],
+							points: 0
+						}
+
+					}
 				})
 
 				if (res?.error) {
@@ -42,7 +50,7 @@
 				console.log(res_)
 				
 				if (res_?.error) {
-					throw new Error('Error while login-in')
+					throw new Error("Account doesn't exist, please create one")
 				}
 
 				if (res_?.error?.code === "email_not_confirmed") {

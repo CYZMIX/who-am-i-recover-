@@ -16,12 +16,17 @@
     }
 
     onMount(async () => {
-        let { username, points, solved } = await getUserdata()
-        guessedCharacters = solved
-        myPoints = points 
-        userName = username 
+    	try {
+    		let { username, points, solved } = await getUserdata()
+			guessedCharacters = solved
+			myPoints = points 
+			userName = username 
 
-        loading = false;
+			loading = false;
+    	} catch {
+    		goto('/login')
+    	}
+
     });
 
     function startNewGame() {
